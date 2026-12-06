@@ -15,6 +15,7 @@ const tuya = new TuyaContext({
 const app = express();
 app.use(cors());
 app.use(express.static('public'));
+app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nAllow: /\nSitemap: https://air-monitor-5lac.onrender.com/sitemap.xml\n'));
 
 // Текущие значения
 app.get('/api/air', async (req, res) => {
